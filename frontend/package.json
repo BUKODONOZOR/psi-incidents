@@ -1,0 +1,29 @@
+{
+  "name": "psicol-incidents-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.4.27",
+    "vue-router": "^4.3.2",
+    "pinia": "^2.1.7",
+    "vuetify": "^3.7.0",
+    "@mdi/font": "^7.4.47",
+    "axios": "^1.7.2",
+    "chart.js": "^4.4.3",
+    "vue-chartjs": "^5.3.1",
+    "laravel-echo": "^1.16.1",
+    "pusher-js": "^8.4.0-rc2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.5",
+    "vite": "^5.3.1",
+    "vite-plugin-vuetify": "^2.0.4",
+    "sass-embedded": "^1.77.6"
+  }
+}

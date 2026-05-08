@@ -1,0 +1,243 @@
+:root {
+  --psicol-blue: #3A8DC9;
+  --psicol-blue-50: #EAF4FB;
+  --psicol-blue-100: #B8D9F0;
+  --psicol-blue-600: #2A6FA0;
+  --psicol-blue-800: #1A4F76;
+  --psicol-blue-900: #0D304D;
+
+  --psicol-green: #4BAE68;
+  --psicol-green-50: #EAF7EF;
+  --psicol-green-800: #236337;
+
+  --psicol-orange: #F47D20;
+  --psicol-orange-50: #FEF3EA;
+  --psicol-orange-800: #8F420A;
+
+  --psicol-red: #E53E3E;
+  --psicol-red-50: #FFF5F5;
+
+  --psicol-indigo: #5C73E0;
+  --psicol-indigo-50: #EEF3FF;
+
+  --psicol-text: #1E2328;
+  --psicol-body: #5C5C5C;
+  --psicol-muted: #9BA3AD;
+  --psicol-border: #D8DCE2;
+  --psicol-border-soft: #EEF1F5;
+  --psicol-bg: #F5F7FA;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  background: var(--psicol-bg) !important;
+  color: var(--psicol-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+.font-mono { font-family: 'DM Mono', 'SF Mono', Consolas, monospace; }
+
+/* ---------- Botones ---------- */
+.v-btn { font-family: 'DM Sans', sans-serif !important; }
+
+/* ---------- Brand mark ---------- */
+.brand-mark {
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, #3A8DC9, #4BAE68 60%, #F47D20);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Logo cuadrado moderno ---------- */
+.psicol-logo-square {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  background: var(--psicol-blue);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(58,141,201,.25);
+}
+.psicol-logo-square::before {
+  content: ''; position: absolute;
+  bottom: -3px; right: -3px;
+  width: 12px; height: 12px;
+  background: var(--psicol-orange);
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+.psicol-logo-square::after {
+  content: ''; position: absolute;
+  top: -3px; right: -2px;
+  width: 9px; height: 9px;
+  background: var(--psicol-green);
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+.psicol-logo-square.dark-bg::before,
+.psicol-logo-square.dark-bg::after { border-color: var(--psicol-bg); }
+
+/* ---------- Stat cards modernas ---------- */
+.metric-card {
+  background: #fff;
+  border: 1px solid var(--psicol-border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15,30,50,.06);
+  border-color: var(--psicol-blue-100);
+}
+.metric-card .metric-icon {
+  position: absolute; top: 18px; right: 18px;
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+}
+.metric-card .metric-label {
+  font-size: 11px; font-weight: 600;
+  color: var(--psicol-muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.metric-card .metric-value {
+  font-size: 32px; font-weight: 600;
+  color: var(--psicol-text);
+  letter-spacing: -1.2px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.metric-card .metric-sub {
+  font-size: 12px;
+  margin-top: 8px;
+  font-weight: 400;
+}
+.icon-bg-blue   { background: var(--psicol-blue-50);   color: var(--psicol-blue) !important; }
+.icon-bg-green  { background: var(--psicol-green-50);  color: var(--psicol-green) !important; }
+.icon-bg-orange { background: var(--psicol-orange-50); color: var(--psicol-orange) !important; }
+.icon-bg-red    { background: var(--psicol-red-50);    color: var(--psicol-red) !important; }
+.icon-bg-indigo { background: var(--psicol-indigo-50); color: var(--psicol-indigo) !important; }
+
+/* ---------- Chips de prioridad/estado ---------- */
+.priority-chip-low      { background: var(--psicol-green-50) !important; color: var(--psicol-green-800) !important; font-weight: 600 !important; }
+.priority-chip-medium   { background: var(--psicol-orange-50) !important; color: var(--psicol-orange-800) !important; font-weight: 600 !important; }
+.priority-chip-high     { background: #FAD2AF !important; color: #5D2904 !important; font-weight: 600 !important; }
+.priority-chip-critical { background: var(--psicol-red) !important; color: #fff !important; font-weight: 600 !important; }
+
+.status-chip-open        { background: var(--psicol-blue-50) !important; color: var(--psicol-blue-800) !important; font-weight: 600 !important; }
+.status-chip-in_progress { background: var(--psicol-indigo-50) !important; color: #3451B2 !important; font-weight: 600 !important; }
+.status-chip-resolved    { background: var(--psicol-green-50) !important; color: var(--psicol-green-800) !important; font-weight: 600 !important; }
+.status-chip-closed      { background: var(--psicol-bg) !important; color: var(--psicol-body) !important; border: 1px solid var(--psicol-border) !important; font-weight: 600 !important; }
+.status-chip-cancelled   { background: #FEE2E2 !important; color: #7F1D1D !important; font-weight: 600 !important; }
+
+/* ---------- Filter chips (pills) ---------- */
+.filter-chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--psicol-border);
+  background: #fff;
+  cursor: pointer;
+  color: var(--psicol-body);
+  transition: all .15s;
+  white-space: nowrap;
+  user-select: none;
+}
+.filter-chip:hover { border-color: var(--psicol-blue); color: var(--psicol-blue); }
+.filter-chip.active { background: var(--psicol-blue); color: #fff; border-color: var(--psicol-blue); }
+
+/* ---------- Tabla limpia ---------- */
+.v-data-table th {
+  color: var(--psicol-muted) !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+
+/* ---------- Mini avatar (iniciales en tabla) ---------- */
+.mini-av {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* ---------- App shell ---------- */
+.app-shell-bg {
+  background: var(--psicol-bg);
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar moderno ---------- */
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--psicol-muted);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 0 16px;
+  margin: 16px 0 6px;
+}
+
+/* ---------- Skeleton loader ---------- */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #EEF1F5 25%, #F5F7FA 50%, #EEF1F5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 6px;
+}
+
+/* ---------- Animated number ---------- */
+.counter {
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+}
+
+/* ---------- Indicador "live" ---------- */
+.live-pulse {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.live-pulse::before {
+  content: '';
+  width: 7px; height: 7px;
+  background: var(--psicol-green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(75,174,104,.55);
+  animation: live-pulse-anim 2s infinite;
+}
+@keyframes live-pulse-anim {
+  0%   { box-shadow: 0 0 0 0 rgba(75,174,104,.55); }
+  70%  { box-shadow: 0 0 0 8px rgba(75,174,104,0); }
+  100% { box-shadow: 0 0 0 0 rgba(75,174,104,0); }
+}
+
+/* ---------- Scrollbar fino ---------- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--psicol-border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--psicol-muted); }
+
+/* ---------- Modal/Dialog refinement ---------- */
+.v-overlay__content > .v-card { border-radius: 16px !important; }

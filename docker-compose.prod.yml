@@ -1,0 +1,159 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: psicol-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - psicol-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: psicol-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: https://${APP_DOMAIN}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      FRONTEND_URL: https://${APP_DOMAIN}
+      SANCTUM_STATEFUL_DOMAINS: ${APP_DOMAIN}
+      SESSION_DOMAIN: ${APP_DOMAIN}
+      BROADCAST_CONNECTION: reverb
+      REVERB_APP_ID: ${REVERB_APP_ID}
+      REVERB_APP_KEY: ${REVERB_APP_KEY}
+      REVERB_APP_SECRET: ${REVERB_APP_SECRET}
+      REVERB_HOST: ${APP_DOMAIN}
+      REVERB_PORT: 443
+      REVERB_SCHEME: https
+      MAIL_MAILER: ${MAIL_MAILER:-log}
+      LOG_CHANNEL: stack
+      LOG_LEVEL: warning
+    volumes:
+      - ./backend:/var/www/html
+      - backend_vendor:/var/www/html/vendor
+    expose:
+      - "9000"
+    networks:
+      - psicol-net
+
+  reverb:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: psicol-reverb
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      backend:
+        condition: service_started
+    environment:
+      CONTAINER_ROLE: reverb
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: https://${APP_DOMAIN}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      BROADCAST_CONNECTION: reverb
+      REVERB_APP_ID: ${REVERB_APP_ID}
+      REVERB_APP_KEY: ${REVERB_APP_KEY}
+      REVERB_APP_SECRET: ${REVERB_APP_SECRET}
+      REVERB_HOST: 0.0.0.0
+      REVERB_PORT: 8080
+      REVERB_SCHEME: http
+    volumes:
+      - ./backend:/var/www/html
+      - backend_vendor:/var/www/html/vendor
+    expose:
+      - "8080"
+    networks:
+      - psicol-net
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: psicol-nginx
+    restart: unless-stopped
+    depends_on:
+      - backend
+    expose:
+      - "80"
+    volumes:
+      - ./backend:/var/www/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - psicol-net
+
+  frontend-builder:
+    image: node:20-alpine
+    container_name: psicol-frontend-builder
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - frontend_dist:/app/dist
+    environment:
+      VITE_API_URL: https://${APP_DOMAIN}/api
+      VITE_REVERB_APP_KEY: ${REVERB_APP_KEY}
+      VITE_REVERB_HOST: ${APP_DOMAIN}
+      VITE_REVERB_PORT: 443
+      VITE_REVERB_SCHEME: https
+    command: sh -c "npm install --no-audit --no-fund && npm run build && tail -f /dev/null"
+    networks:
+      - psicol-net
+
+  caddy:
+    image: caddy:2.8-alpine
+    container_name: psicol-caddy
+    restart: unless-stopped
+    depends_on:
+      - nginx
+      - reverb
+      - frontend-builder
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - frontend_dist:/srv/frontend:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - psicol-net
+
+volumes:
+  mysql_data:
+  backend_vendor:
+  frontend_dist:
+  caddy_data:
+  caddy_config:
+
+networks:
+  psicol-net:
+    driver: bridge

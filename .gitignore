@@ -1,0 +1,52 @@
+# ===== Secretos y entornos =====
+.env
+.env.local
+.env.production
+backend/.env
+frontend/.env
+
+# ===== Logs =====
+*.log
+backend/storage/logs/*.log
+
+# ===== IDE / OS =====
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ===== PHP / Laravel =====
+backend/vendor/
+backend/.phpunit.cache/
+backend/.phpunit.result.cache
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/.seeded
+backend/bootstrap/cache/*.php
+!backend/storage/framework/cache/.gitkeep
+!backend/storage/framework/sessions/.gitkeep
+!backend/storage/framework/views/.gitkeep
+!backend/storage/logs/.gitkeep
+
+# ===== Node / Vue =====
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+node_modules/
+
+# ===== Tests =====
+coverage/
+.phpunit.result.cache
+
+# ===== Docker volumes / runtime =====
+docker-data/
+caddy_data/
+caddy_config/
+
+# ===== Otros =====
+pest-output.txt
+*.swp
+*.bak
+*.tmp
