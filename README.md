@@ -323,7 +323,3 @@ docker compose up -d --build
 - Healthcheck endpoints en Docker
 
 ---
-
-## 📝 Licencia
-
-MIT — Desarrollo de prueba para Psicol Colombia.
